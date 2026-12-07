@@ -242,7 +242,7 @@ jobs:
           name: Simulator-Windows
           path: ./output
 
-macOS-Simulator:
+  macOS-Simulator:
     needs:
       - source-code
       - native

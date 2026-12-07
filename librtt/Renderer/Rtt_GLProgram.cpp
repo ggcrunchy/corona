@@ -618,7 +618,7 @@ GLProgram::UpdateShaderSource( Program* program, Program::Version version, Versi
 
 // A given constant is looked up by low byte and compared against the sorted list.
 // Since pairs are always adjacent, we can check both at once. In fact, we can pack
-// two 3-bit high byte offsets (as described above)and do SWAR operations, using a
+// two 3-bit high byte offsets (as described above) and do SWAR operations, using a
 // dummy in the majority no-pair cases.
 
 // There are also few enough such 6-bit sequences that they can also be boiled down
