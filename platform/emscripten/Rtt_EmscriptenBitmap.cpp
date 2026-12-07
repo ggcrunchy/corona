@@ -335,7 +335,7 @@ namespace Rtt
 	{
 		if (LoadFileBitmap(context, filePath))
 		{
-			Rtt_ASSERT(fFormat == kRGBA || fFormat == kRGB);
+			Rtt_ASSERT(fFormat.GetValue() == kRGBA || fFormat.GetValue() == kRGB);
 
 			// convert to grayscale
 			int size = fHeight * fWidth;
@@ -347,7 +347,7 @@ namespace Rtt
 				for (int x = 0; x < fWidth; x++)
 				{
 					*dst++ = (U8)(0.30f * src[0] + 0.59f * src[1] + 0.11f * src[2]);
-					src += (fFormat == kRGBA) ? 4 : 3;
+					src += (fFormat.GetValue() == kRGBA) ? 4 : 3;
 				}
 			}
 			free(fData);

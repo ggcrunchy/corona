@@ -13,7 +13,7 @@
 
 set -e # exit on any error
 
-SIGN_ID="${CODESIGN_IDENTITY:-Developer ID Application: Corona Labs Inc}"
+SIGN_ID="-"
 if [ "$SIGN_ID" = "-" ]; then TS="--timestamp=none"; else TS="--timestamp"; fi
 
 TOOLSPATH=$(dirname "$0")
