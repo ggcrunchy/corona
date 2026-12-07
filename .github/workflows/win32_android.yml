@@ -54,7 +54,7 @@ jobs:
       - name: Disable Developer ID signing in projects
         run: |
           grep -rl "Developer ID Application: Corona Labs Inc" platform --include=project.pbxproj \
-		  | xargs sed -i '' 's/Developer ID Application: Corona Labs Inc/-/g'
+          | xargs sed -i '' 's/Developer ID Application: Corona Labs Inc/-/g'
       - run: ./tools/GHAction/daily_env.sh
       - name: Build Native
         run: JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME_17_arm64}" ./tools/GHAction/build_native.sh
