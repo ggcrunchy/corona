@@ -149,10 +149,10 @@ namespace bitmapUtil
 		std::unique_ptr<uint8_t> rgb;
 		switch (format)
 		{
-		case Rtt::PlatformBitmap::Format::kRGB:
+		case Rtt::PlatformBitmap::FormatValue::kRGB:
 			break;
 
-		case Rtt::PlatformBitmap::Format::kRGBA:
+		case Rtt::PlatformBitmap::FormatValue::kRGBA:
 		{
 			// convert to RGB
 			rgb.reset((uint8_t*)malloc(width * height * 3));
@@ -168,12 +168,12 @@ namespace bitmapUtil
 			data = rgb.get();
 			break;
 		}
-		case Rtt::PlatformBitmap::Format::kABGR:
-		case Rtt::PlatformBitmap::Format::kARGB:
+		case Rtt::PlatformBitmap::FormatValue::kABGR:
+		case Rtt::PlatformBitmap::FormatValue::kARGB:
 			Rtt_ASSERT(0); //todo
 			break;
 
-		case Rtt::PlatformBitmap::Format::kBGRA:
+		case Rtt::PlatformBitmap::FormatValue::kBGRA:
 		{
 			// convert to RGB
 			rgb.reset((uint8_t*)malloc(width * height * 3));
@@ -241,7 +241,7 @@ namespace bitmapUtil
 			SDL_UnlockSurface(img);
 			SDL_FreeSurface(img);
 
-			format = Rtt::PlatformBitmap::Format::kRGBA;
+			format = Rtt::PlatformBitmap::FormatValue::kRGBA;
 			return im;
 		}
 	}
@@ -382,7 +382,7 @@ namespace bitmapUtil
 		png_write_info(png_ptr, info_ptr);
 
 		bool free_data = false;
-		if (format == Rtt::PlatformBitmap::Format::kBGRA)
+		if (format == Rtt::PlatformBitmap::FormatValue::kBGRA)
 		{
 			// BGRA ==> RGBA
 			U8* rgba = (U8*)malloc(width * height * 4);
