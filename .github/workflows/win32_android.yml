@@ -41,7 +41,7 @@ jobs:
 
   native:
     needs: source-code
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
       - run: CDR="$(basename "$(pwd)")" ; cd .. ; rm -rf "$CDR" ; mkdir -p "$CDR" ; cd "$CDR"
       - name: Get processed code
