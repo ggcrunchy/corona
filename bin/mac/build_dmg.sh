@@ -13,6 +13,9 @@
 
 set -e # exit on any error
 
+SIGN_ID="${CODESIGN_IDENTITY:-Developer ID Application: Corona Labs Inc}"
+if [ "$SIGN_ID" = "-" ]; then TS="--timestamp=none"; else TS="--timestamp"; fi
+
 TOOLSPATH=$(dirname "$0")
 SRCROOT="$TOOLSPATH/../.."
 PLATFORM_MAC="$SRCROOT/platform/mac"
@@ -203,8 +206,8 @@ xcrun SetFile -a E "$TMPPATH/${PRODUCT_DIR}/Documentation.html" # hide extension
 		done
 
 		
-		codesign --timestamp --deep --force --options runtime --strict --sign 'Developer ID Application: Corona Labs Inc' "${LIBRARIES[@]}"
-		codesign --timestamp --deep --force --options runtime --strict --sign 'Developer ID Application: Corona Labs Inc' --entitlements "$ENTITLEMENTS"  "${EXECUTABLES[@]}"
+		codesign $TS --deep --force --options runtime --strict --sign "$SIGN_ID" "${LIBRARIES[@]}"
+		codesign $TS --deep --force --options runtime --strict --sign "$SIGN_ID" --entitlements "$ENTITLEMENTS" "${EXECUTABLES[@]}"
 	)
 	}
 
@@ -290,6 +293,9 @@ rm -rf "$TMPPATH"		# Remove tmp folder
 # "$TOOLSPATH/AddLicense" "$DSTBASE/$DMG_FILE" English "$SRCROOT/sdk/dmg/Corona_License.rtf"
 # hdiutil flatten "$DSTBASE/$DMG_FILE"
 
-codesign --timestamp --deep --force --options runtime --strict --sign "Developer ID Application: Corona Labs Inc" "$DSTBASE/$DMG_FILE"
+if [ "$SIGN_ID" != "-" ]; then
+codesign --timestamp --deep --force --options runtime --strict --sign "$SIGN_ID" "$DSTBASE/$DMG_FILE"
+fi
+
 mkdir -p "$SRCROOT/output"
 cp "$DSTBASE/$DMG_FILE" "$SRCROOT/output"

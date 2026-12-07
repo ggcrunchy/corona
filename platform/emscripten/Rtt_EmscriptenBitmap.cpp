@@ -257,7 +257,7 @@ namespace Rtt
 			}
 		}
 
-		if (fData && fFormat == kRGBA)
+		if (fData && fFormat.GetValue() == kRGBA)
 		{
 			U8* dst = fData;
 			for (int y = 0; y < fHeight; y++)
