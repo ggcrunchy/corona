@@ -1,4 +1,4 @@
-name: Daily Build win32-android-no_html5
+name: win32-android-no_html5
 
 on:
   push:

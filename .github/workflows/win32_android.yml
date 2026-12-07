@@ -1,4 +1,4 @@
-name: Daily Build win-android
+name: win-android
 
 on:
   push:

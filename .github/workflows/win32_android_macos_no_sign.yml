@@ -1,4 +1,4 @@
-name: Daily Build win-android-macos_no_sign
+name: win-android-macos_no_sign
 
 on:
   push:
