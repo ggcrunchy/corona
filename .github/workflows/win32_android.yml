@@ -56,6 +56,10 @@ jobs:
       - name: Unpack source code
         run: tar -xzf SourceCode/corona.tgz
       - run: ./tools/GHAction/daily_env.sh
+      - name: Skip tvOS/macOS/iOS framework builds
+        run: |
+          sed -i '' '/^# TVOS/,/^# Android/{/^# Android/!d;}' subrepos/enterprise/build.sh
+          grep -n "build_templates\|build_native\|iphone/enterprise" subrepos/enterprise/build.sh || echo "sections removed"
       - name: Build Native
         run: JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME_17_arm64}" ./tools/GHAction/build_native.sh
         env:
