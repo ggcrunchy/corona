@@ -33,8 +33,8 @@ jobs:
       - run: ./tools/GHAction/daily_env.sh
 	  - name: Disable Developer ID signing
 	    run: |
-          grep -rlZ "Developer ID Application: Corona Labs Inc" . --include=project.pbxproj \
-		  | xargs -0 sed -i '' 's/Developer ID Application: Corona Labs Inc/-/g'
+		  grep -rlZ "Developer ID Application: Corona Labs Inc" . --include=project.pbxproj \
+	      | xargs -0 sed -i '' 's/Developer ID Application: Corona Labs Inc/-/g'
       - name: Set daily build
         run: ./tools/GHAction/process_sources.sh
       - name: Upload Source bundle
