@@ -31,7 +31,7 @@ jobs:
         with:
           submodules: recursive
       - run: ./tools/GHAction/daily_env.sh
-	  - name: Disable Developer ID signing
+      - name: Disable Developer ID signing
 	    run: |
 		  grep -rlZ "Developer ID Application: Corona Labs Inc" . --include=project.pbxproj \
 	      | xargs -0 sed -i '' 's/Developer ID Application: Corona Labs Inc/-/g'
