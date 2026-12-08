@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -153,6 +153,7 @@
     <ClCompile Include="..\..\..\librtt\Corona\CoronaLog.c" />
     <ClCompile Include="..\..\..\librtt\Corona\CoronaLua.cpp" />
     <ClCompile Include="..\..\..\librtt\Display\Rtt_PlatformBitmap.cpp" />
+    <ClCompile Include="..\..\..\librtt\Renderer\Rtt_RenderTypes.cpp" />
     <ClCompile Include="..\..\..\librtt\Input\Rtt_InputAxisCollection.cpp" />
     <ClCompile Include="..\..\..\librtt\Input\Rtt_InputAxisDescriptor.cpp" />
     <ClCompile Include="..\..\..\librtt\Input\Rtt_InputAxisType.cpp" />
@@ -255,6 +256,7 @@
     <ClInclude Include="..\..\..\librtt\Corona\CoronaLog.h" />
     <ClInclude Include="..\..\..\librtt\Corona\CoronaLua.h" />
     <ClInclude Include="..\..\..\librtt\Display\Rtt_PlatformBitmap.h" />
+    <ClCompile Include="..\..\..\librtt\Renderer\Rtt_RenderTypes.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisCollection.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisDescriptor.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisType.h" />
