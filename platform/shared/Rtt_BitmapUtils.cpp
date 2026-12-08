@@ -382,7 +382,7 @@ namespace bitmapUtil
 		png_write_info(png_ptr, info_ptr);
 
 		bool free_data = false;
-		if (format == Rtt::PlatformBitmap::FormatValue::kBGRA)
+		if (format.GetValue() == Rtt::PlatformBitmap::FormatValue::kBGRA)
 		{
 			// BGRA ==> RGBA
 			U8* rgba = (U8*)malloc(width * height * 4);
