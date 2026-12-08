@@ -147,7 +147,7 @@ namespace bitmapUtil
 		jpeg_start_compress(&cinfo, TRUE);
 
 		std::unique_ptr<uint8_t> rgb;
-		switch (format)
+		switch (format.GetValue())
 		{
 		case Rtt::PlatformBitmap::FormatValue::kRGB:
 			break;
