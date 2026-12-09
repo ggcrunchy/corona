@@ -256,7 +256,7 @@
     <ClInclude Include="..\..\..\librtt\Corona\CoronaLog.h" />
     <ClInclude Include="..\..\..\librtt\Corona\CoronaLua.h" />
     <ClInclude Include="..\..\..\librtt\Display\Rtt_PlatformBitmap.h" />
-    <ClCompile Include="..\..\..\librtt\Renderer\Rtt_RenderTypes.h" />
+    <ClInclude Include="..\..\..\librtt\Renderer\Rtt_RenderTypes.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisCollection.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisDescriptor.h" />
     <ClInclude Include="..\..\..\librtt\Input\Rtt_InputAxisType.h" />
