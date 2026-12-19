@@ -240,8 +240,8 @@ PlatformBitmap::BytesPerPixel( Format format )
 		case kARGB:
 		case kABGR:
 			return 4;
-		default:
 		#ifdef Rtt_AUTHORING_SIMULATOR
+		default:
 			if ( format.IsNonCore() )
 			{
 				// TODO: does "per pixel" have the right meaning, if compressed?
