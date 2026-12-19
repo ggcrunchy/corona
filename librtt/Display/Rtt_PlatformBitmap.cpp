@@ -26,11 +26,13 @@ namespace Rtt
 PlatformBitmap::FormatValue
 PlatformBitmap::Format::GetValue() const
 {
+#ifdef Rtt_AUTHORING_SIMULATOR
 	if ( !IsNonCore() )
 	{
 		return (FormatValue)FormatDetails::GetStockFormat( fValue );
 	}
 	else
+#endif
 	{
 		return kUndefined; // arbitrary invalid value
 	}
@@ -39,7 +41,11 @@ PlatformBitmap::Format::GetValue() const
 bool
 PlatformBitmap::Format::IsNonCore() const
 {
+#ifdef Rtt_AUTHORING_SIMULATOR
 	return !FormatDetails::IsCore( fValue );
+#else
+	return false;
+#endif
 }
 
 // ----------------------------------------------------------------------------
@@ -169,10 +175,12 @@ PlatformBitmap::HasAlphaChannel() const
 			result = true;
 			break;
 		default:
+		#ifdef Rtt_AUTHORING_SIMULATOR
 			if ( format.IsNonCore() )
 			{
 				result = FormatDetails::HasAlphaChannel( format.GetBackingValue() ); 
 			}
+		#endif
 			break;
 	}
 
@@ -233,6 +241,7 @@ PlatformBitmap::BytesPerPixel( Format format )
 		case kABGR:
 			return 4;
 		default:
+		#ifdef Rtt_AUTHORING_SIMULATOR
 			if ( format.IsNonCore() )
 			{
 				// TODO: does "per pixel" have the right meaning, if compressed?
@@ -240,6 +249,7 @@ PlatformBitmap::BytesPerPixel( Format format )
 				return FormatDetails::GetSize( 1, 1, format.GetBackingValue() );
 			}
 			break;
+		#endif
 	}
 
 	Rtt_ASSERT_NOT_REACHED();
@@ -361,11 +371,13 @@ PlatformBitmap::GetColorByteIndexesFor(
 			#endif
 			break;
 		default:
+		#ifdef Rtt_AUTHORING_SIMULATOR
 			if ( format.IsNonCore() )
 			{
 				FormatDetails::GetComponentIndices( format.GetBackingValue(), redIndexOut, greenIndexOut, blueIndexOut, alphaIndexOut );
 			}
 			else
+		#endif
 			{
 				// New formats need to have a case above
 				Rtt_ASSERT_NOT_IMPLEMENTED();
@@ -445,12 +457,16 @@ PlatformBitmap::SwapBitmapRGB( char * pixels, int w, int h )
 
 // ----------------------------------------------------------------------------
 
+#ifdef Rtt_AUTHORING_SIMULATOR
+
 using FV1 = Texture::FormatValue;
 using FV2 = PlatformBitmap::FormatValue;
 
 // These details are basically frozen, but enforce them.
 Rtt_STATIC_ASSERT( (U32)FV1::kNumFormats == (U32)FV2::kNumFormats );
 Rtt_STATIC_ASSERT( (U32)( 1U << FormatDetails::kStockFormatBits ) >= (U32)FV1::kNumFormats );
+
+#endif
 
 // ----------------------------------------------------------------------------
 
